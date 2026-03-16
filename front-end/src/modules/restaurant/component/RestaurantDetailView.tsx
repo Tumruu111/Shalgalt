@@ -14,7 +14,7 @@ import {
 import { useMovie } from "@/modules/movies/hooks/useMovie";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/";
 
 const DetailSkeleton = () => (
   <div className="min-h-screen bg-background">

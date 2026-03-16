@@ -2,17 +2,7 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Search, ChevronLeft, ChevronRight, Film } from "lucide-react";
 
-import { useMovies } from "@/modules/movies/hooks/useMovies";
-import { useGenres } from "@/modules/movies/hooks/useGenres";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-
-import { MovieCard } from "./MovieCard";
-import { MovieCardSkeleton } from "./MovieCardSkeleton";
-
-const MoviesView = () => {
+const RestaurantsView = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -30,8 +20,6 @@ const MoviesView = () => {
     search: search || undefined,
     genre: selectedGenre || undefined,
   });
-
-  const { data: GENRES = [], isLoading: genresLoading } = useGenres();
 
   const movies = data?.movies ?? [];
   const totalPages = data?.totalPages ?? 1;
@@ -220,4 +208,4 @@ const MoviesView = () => {
   );
 };
 
-export { MoviesView };
+export { RestaurantsView };
