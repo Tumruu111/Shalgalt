@@ -10,7 +10,7 @@ const MONGODB_URI = process.env.MONGODB_URI || "";
 
 app.use(cors());
 app.use(express.json());
-app.use("/api/restaurant", restaurantRouter);
+app.use("/api/restaurants", restaurantRouter);
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });

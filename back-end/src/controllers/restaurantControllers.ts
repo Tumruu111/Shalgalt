@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import Neighborhood from "../models/neighborhood";
 import Restaurant from "../models/restaurant";
 
 export const getRestaurants = async (
@@ -14,18 +13,18 @@ export const getRestaurants = async (
     const filter: Record<string, unknown> = {};
 
     if (req.query.search) {
-      filter.title = { $regex: req.query.search as string, $options: "i" };
+      filter.name = { $regex: req.query.search as string, $options: "i" };
     }
 
     if (req.query.genre) {
       filter.genres = req.query.genre as string;
     }
 
-    const [restaurant, total] = await Promise.all([
+    const [restaurants, total] = await Promise.all([
       Restaurant.find(filter)
         .skip(skip)
         .limit(limit)
-        .select("name address cuisine borough"),
+        .select("name address cuisine borough restaurant_id"),
       Restaurant.countDocuments(filter),
     ]);
 
@@ -34,7 +33,7 @@ export const getRestaurants = async (
       limit,
       total,
       totalPages: Math.ceil(total / limit),
-      restaurant,
+      restaurants, // ✔ FIXED: plural key
     });
   } catch (err) {
     console.error(err);
@@ -47,10 +46,12 @@ export const getRestaurantById = async (
   res: Response,
 ): Promise<void> => {
   try {
-    const restaurant = await Restaurant.findById(req.params.id);
+    const restaurant = await Restaurant.findOne({
+      restaurant_id: req.params.id,
+    });
 
     if (!restaurant) {
-      res.status(404).json({ message: "Movie not found" });
+      res.status(404).json({ message: "Restaurant not found" });
       return;
     }
 

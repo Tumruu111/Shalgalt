@@ -8,10 +8,11 @@ const addressSchema = new Schema(
       1: { type: Number },
     },
     street: { type: String },
-    zipcode: { type: Number },
+    zipcode: { type: String },
   },
   { _id: false },
 );
+
 const gradesSchema = new Schema({
   date: { type: Date },
   grade: { type: String },
@@ -24,10 +25,9 @@ const restaurantSchema = new Schema(
     borough: { type: String },
     cuisine: { type: String },
     name: { type: String },
-    grades: { type: gradesSchema },
-    restaurant_id: { type: Number },
+    grades: [gradesSchema],
+    restaurant_id: { type: String },
   },
-
   {
     collection: "restaurants",
   },
