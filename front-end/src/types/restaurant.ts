@@ -1,21 +1,19 @@
 export interface Restaurant {
-  address: {
-    building: string;
-    coord: {
-      0: number;
-      1: number;
-    };
-    street: string;
-    zipcode: number;
-  };
+  restaurant_id: number;
+  name: string;
   borough: string;
   cuisine: string;
-  grades: {
-    date: Date;
+  address: {
+    building: string;
+    street: string;
+    zipcode: number;
+    coord: [number, number];
+  };
+  grades?: {
+    date: string;
     grade: string;
     score: number;
-  };
-  restaurant_id: number;
+  }[];
 }
 
 export interface RestaurantsResponse {

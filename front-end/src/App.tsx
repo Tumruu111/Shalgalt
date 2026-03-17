@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import RestaurantPage from "@/pages/";
-import RestaurantDetailPage from "@/pages/movies/MovieDetailPage";
+import RestaurantPage from "@/pages/restaurants/RestaurantPage";
+import RestaurantDetailPage from "@/pages/restaurants/RestaurantDetailPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
